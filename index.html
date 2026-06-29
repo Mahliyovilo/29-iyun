@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siz uchun maxsus syurpriz!</title>
+    <!-- Tailwind CSS ulash -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Chiroyli shriftlar */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* To'q ko'k tasalli beruvchi fon */
+            background-image: radial-gradient(circle at top right, #1e293b, transparent),
+                              radial-gradient(circle at bottom left, #0f172a, transparent);
+        }
+        
+        .font-dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Sekin ochilish effekti */
+        #secretMessage {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+        
+        #secretMessage.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Yurak urishi animatsiyasi */
+        .heartbeat {
+            animation: beat 1.5s infinite;
+        }
+        
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center text-white px-5 overflow-hidden relative">
+
+    <!-- Orqa fondagi bezaklar -->
+    <div class="absolute top-10 left-10 w-32 h-32 bg-rose-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 heartbeat"></div>
+    <div class="absolute bottom-10 right-10 w-40 h-40 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 heartbeat" style="animation-delay: 0.5s;"></div>
+
+    <!-- Asosiy quti -->
+    <div class="z-10 text-center max-w-2xl bg-white/10 backdrop-blur-lg p-10 rounded-3xl shadow-2xl border border-white/10">
+        
+        <h1 class="font-dancing text-5xl md:text-6xl text-rose-400 mb-4 drop-shadow-md">
+            8 Yillik Yubileyimiz Muborak!
+        </h1>
+        
+        <p class="text-gray-300 text-lg md:text-xl font-light mb-8">
+            Bugun biz uchun juda maxsus kun. Sizga aytmoqchi bo'lgan muhim so'zlarim bor...
+        </p>
+
+        <!-- Syurprizni ochish tugmasi -->
+        <button 
+            id="revealBtn"
+            onclick="showSurprise()"
+            class="bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transform hover:scale-105 transition-all duration-300 tracking-wide">
+            Syurprizni ochish 🎁
+        </button>
+
+        <!-- Yashirin matn (Tugma bosilganda chiqadi) -->
+        <div id="secretMessage" class="hidden mt-10">
+            <div class="w-full flex justify-center mb-6">
+                <!-- Rasm joyi: Shu yerga ikkalangizning chiroyli rasmingizni qo'ying -->
+                <img src="https://via.placeholder.com/400x300.png?text=Bizning+Baxtli+Onlarimiz" alt="Bizning rasm" class="rounded-xl shadow-lg border-2 border-white/20 max-h-64 object-cover">
+            </div>
+            
+            <p class="text-xl md:text-2xl font-light leading-relaxed text-gray-100">
+                "Hayotimdagi eng katta va eng zo'r syurprizim! 8 yil avval sizga 'Ha' deb, umrimdagi eng to'g'ri qarorni qabul qilgan ekanman. Yillar o'tsa ham, siz bilan hayot xuddi qiziqarli sarguzashtdek o'tmoqda. Yagonam, baxtimizga doim sog' bo'ling!" ❤️
+            </p>
+        </div>
+
+    </div>
+
+    <!-- JavaScript qismi -->
+    <script>
+        function showSurprise() {
+            const btn = document.getElementById('revealBtn');
+            const message = document.getElementById('secretMessage');
+            
+            // Tugmani yashirish
+            btn.style.display = 'none';
+            
+            // Matnni ko'rsatish
+            message.classList.remove('hidden');
+            
+            // Kichik pauza bilan animatsiyani ishga tushirish
+            setTimeout(() => {
+                message.classList.add('show');
+            }, 50);
+        }
+    </script>
+</body>
+</html>
